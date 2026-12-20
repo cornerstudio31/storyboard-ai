@@ -1,0 +1,10 @@
+{
+  "name": "Storyboard AI Affiliate Studio",
+  "short_name": "Storyboard AI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#173fba",
+  "description": "Generator storyboard AI untuk Shopee Affiliate.",
+  "icons": []
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173fba">
+  <meta name="description" content="Generator storyboard AI untuk konten Shopee Affiliate.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <title>Storyboard AI – Affiliate Studio</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="logo">✦</div>
+      <div><div class="eyebrow">AFFILIATE CREATIVE STUDIO</div><h1>STORYBOARD AI</h1></div>
+      <span class="tag">BETA</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">GEMINI-POWERED CREATOR TOOL</p>
+      <h2>Ubah foto produk jadi ide iklan.</h2>
+      <p>Upload foto, atur branding, lalu buat 5 konsep storyboard lengkap dengan dialog dan prompt video.</p>
+    </section>
+
+    <form id="generator">
+      <label class="upload" for="productImage">
+        <input id="productImage" name="productImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <span class="upload-icon">＋</span>
+        <strong id="uploadTitle">Upload foto produk</strong>
+        <small id="uploadHint">JPG, PNG, atau WEBP · maksimal 8 MB</small>
+        <img id="preview" alt="Pratinjau foto produk" hidden>
+      </label>
+
+      <div class="field">
+        <label for="productName">Nama produk</label>
+        <input id="productName" name="productName" maxlength="180" placeholder="Contoh: Velg racing motor ring 17">
+      </div>
+      <div class="field">
+        <label for="brand">Nama branding</label>
+        <input id="brand" name="brand" maxlength="60" value="CORNER" placeholder="CORNER / NURIMAH / nama sendiri">
+      </div>
+      <div class="field">
+        <label for="duration">Durasi video</label>
+        <select id="duration" name="duration">
+          <option value="8">8 detik</option>
+          <option value="9" selected>9 detik</option>
+          <option value="15">15 detik</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mode">Mode talent</label>
+        <select id="mode" name="mode">
+          <option value="single">Single Model</option>
+          <option value="couple">Couple Mode</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="style">Gaya visual</label>
+        <select id="style" name="style">
+          <option>Iklan produk premium, realistis, detail produk tajam</option>
+          <option>Studio putih minimalis, clean dan elegan</option>
+          <option>Automotive premium, hitam-putih, dramatis</option>
+          <option>Clean beauty, pink soft dan putih</option>
+          <option>UGC natural seperti review kreator</option>
+        </select>
+      </div>
+
+      <button id="generateBtn" type="submit"><span>✦</span> BUAT 5 IDE STORYBOARD</button>
+      <p class="privacy">Foto dikirim ke server aplikasi untuk dianalisis Gemini. Jangan unggah foto berisi data pribadi.</p>
+    </form>
+
+    <section id="status" class="status" hidden aria-live="polite"></section>
+    <section id="resultSection" hidden>
+      <div class="result-head"><div><p class="eyebrow">HASIL GENERATE</p><h2>Ide storyboard kamu</h2></div><button id="copyBtn" class="secondary" type="button">Salin hasil</button></div>
+      <article id="result" class="result"></article>
+      <button id="downloadBtn" class="secondary full" type="button">Unduh hasil .txt</button>
+    </section>
+    <footer>STORYBOARD AI · Affiliate Studio</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
