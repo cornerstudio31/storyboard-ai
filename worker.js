@@ -154,7 +154,8 @@ Jawab dalam Bahasa Indonesia dengan judul IDE 1 sampai IDE 5.
           parts.push(talentPart);
         }
 
-        const model = "gemini-2.5-flash";
+        const model = "gemini-3.5-flash-lite";
+
         const response = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`,
           {
