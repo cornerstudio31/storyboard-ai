@@ -7,7 +7,7 @@ export default {
       return Response.json({
         ok: true,
         apiKeyConfigured: Boolean(env.GEMINI_API_KEY),
-        model: "gemini-2.5-flash"
+        model: "gemini-3.8-flash"
       });
     }
 
@@ -86,7 +86,7 @@ Jangan mengarang spesifikasi, harga, diskon, garansi, atau klaim produk.
 Jawab dalam Bahasa Indonesia dengan judul IDE 1 sampai IDE 5.
 `;
 
-        const model = "gemini-2.5-flash";
+        const model =  "gemini-3.8-flash";
         const response = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`,
           {
