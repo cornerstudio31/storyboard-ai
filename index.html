@@ -48,14 +48,25 @@
           <option value="15">15 detik</option>
         </select>
       </div>
-      <div class="field">
+            <div class="field">
         <label for="mode">Mode talent</label>
         <select id="mode" name="mode">
-          <option value="single">Single Model</option>
-          <option value="couple">Couple Mode</option>
+          <option value="female">Perempuan</option>
+          <option value="male">Laki-laki</option>
+          <option value="couple">Pasangan</option>
+          <option value="no_model">Tanpa model</option>
+          <option value="custom_talent">Upload foto talent sendiri</option>
         </select>
       </div>
-      <div class="field">
+
+      <div id="customTalentBox" class="field" hidden>
+        <label for="talentImage">Upload foto talent sendiri</label>
+        <input id="talentImage" name="talentImage" type="file" accept="image/jpeg,image/png,image/webp">
+        <small id="talentHint">JPG, PNG, atau WEBP · maksimal 8 MB</small>
+        <img id="talentPreview" alt="Pratinjau foto talent" hidden>
+        <div id="talentCollection" class="talent-collection" aria-label="Koleksi talent tersimpan"></div>
+      </div>
+
         <label for="style">Gaya visual</label>
         <select id="style" name="style">
           <option>Iklan produk premium, realistis, detail produk tajam</option>
