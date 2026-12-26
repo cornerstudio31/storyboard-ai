@@ -175,7 +175,7 @@ form.addEventListener("submit", async (event) => {
 }
 
   button.disabled = true;
-  button.textContent = "✦ SEDANG MEMBUAT 5 IDE...";
+  button.textContent = "✦ SEDANG MEMBUAT 3 IDE...";
   showStatus("Gemini sedang menganalisis foto dan menyusun storyboard. Mohon tunggu.", false);
   resultSection.hidden = true;
   try {
