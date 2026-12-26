@@ -182,11 +182,68 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/generate", { method: "POST", body: data });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || "Permintaan gagal.");
-    latestText = payload.output;
-    resultBox.textContent = latestText;
-    resultSection.hidden = false;
-    showStatus(`Berhasil dibuat menggunakan ${payload.model}.`, false, true);
-    resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    
+latestText = payload.output;
+
+resultBox.innerHTML = "";
+
+const ideas = latestText.split(
+  /(?=IDE\s*[1-3])/i
+).filter(text => text.trim());
+
+const productImage = preview.src;
+const modelImage =
+  talentPreview && !talentPreview.hidden
+    ? talentPreview.src
+    : "";
+
+ideas.slice(0, 3).forEach((idea, index) => {
+  const card = document.createElement("div");
+
+  card.style.cssText =
+    "background:white;padding:16px;margin:16px 0;border-radius:16px;border:1px solid #ddd;";
+
+  const heading = document.createElement("h3");
+  heading.textContent = `STORYBOARD IDE ${index + 1}`;
+
+  const product = document.createElement("img");
+  product.src = productImage;
+  product.style.cssText =
+    "width:100%;height:240px;object-fit:contain;background:#f2f2f2;border-radius:12px;";
+
+  card.appendChild(heading);
+  card.appendChild(product);
+
+  if (modelImage) {
+    const model = document.createElement("img");
+    model.src = modelImage;
+    model.style.cssText =
+      "width:100%;height:240px;object-fit:cover;border-radius:12px;margin-top:10px;";
+    card.appendChild(model);
+  }
+
+  const description = document.createElement("p");
+  description.textContent = idea;
+  description.style.cssText =
+    "white-space:pre-wrap;line-height:1.6;font-size:14px;";
+
+  card.appendChild(description);
+  resultBox.appendChild(card);
+});
+
+resultSection.hidden = false;
+
+showStatus(
+  `Berhasil membuat ${Math.min(ideas.length, 3)} storyboard bergambar.`,
+  false,
+  true
+);
+
+resultSection.scrollIntoView({
+  behavior: "smooth",
+  block: "start"
+});
+
   } catch (error) {
     showStatus(error.message || "Terjadi kesalahan. Coba lagi.", true);
   } finally {
