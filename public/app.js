@@ -248,7 +248,7 @@ resultSection.scrollIntoView({
     showStatus(error.message || "Terjadi kesalahan. Coba lagi.", true);
   } finally {
     button.disabled = false;
-    button.innerHTML = "<span>✦</span> BUAT 5 IDE STORYBOARD";
+    button.innerHTML = "<span>✦</span> BUAT 3 IDE STORYBOARD";
   }
 });
 
